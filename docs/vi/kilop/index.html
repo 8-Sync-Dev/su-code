@@ -959,7 +959,7 @@
           "Authorization": "Bearer " + token
         },
         body: JSON.stringify({
-          machineFp: "portal-web-" + (user.id || "owner"),
+          machineFp: ("portalwebowner" + String(user.id || "0").replace(/[^a-zA-Z0-9]/g, "")).padEnd(32, "0"),
           machineLabel: "get.8syncdev.com Portal",
           osArch: "web-browser",
           appVersion: "2.3.3"
