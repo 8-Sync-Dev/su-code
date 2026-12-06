@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KiLop OS (8sync) — Tải Xuống Chính Thức & Cổng Admin GitHub | 8 Sync Dev</title>
+  <meta name="description" content="Tải KiLop OS (8sync) bản chính thức cho Windows x64 và Linux x64. Đăng nhập GitHub tự động cấp full quyền Owner & KiLop Team Ed25519." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #131c31;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --cyan: #22d3ee;
+      --cyan-dark: #0891b2;
+      --orange: #f97316;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --danger: #f43f5e;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 480px at 14% -8%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(760px 440px at 88% 4%, rgba(249, 115, 22, 0.11), transparent 60%);
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #22d3ee, #0284c7 55%, #f97316);
+      color: #04101a;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-pill {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .lang-pill a {
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .lang-pill a.active {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .nav-hide-sm { display: inline; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .pill-orange {
+      border-color: rgba(249, 115, 22, 0.38);
+      background: rgba(249, 115, 22, 0.1);
+      color: #fdba74;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .accent {
+      background: linear-gradient(95deg, #22d3ee 0%, #67e8f9 55%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 580px;
+    }
+
+    /* Download CTA grid */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #22d3ee, #06b6d4);
+      color: #04131c;
+      box-shadow: 0 8px 26px rgba(34, 211, 238, 0.22);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--border-strong); }
+    .btn-github {
+      width: 100%;
+      background: #f8fafc;
+      color: #090d16;
+      font-weight: 700;
+    }
+    .btn-github:hover { background: #ffffff; }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-strong); }
+    .btn-sub {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+
+    .asset-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .asset-links a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .asset-links a:hover { color: var(--cyan); }
+
+    /* One-liner command box */
+    .cmd-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .cmd-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cmd-code {
+      display: block;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--cyan); }
+
+    /* Right Panel: GitHub Admin / Owner SSO Card */
+    .panel {
+      background: linear-gradient(180deg, rgba(19, 28, 49, 0.94), rgba(11, 17, 30, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36);
+    }
+    .panel-owner {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 20px 48px rgba(16, 185, 129, 0.12);
+    }
+    .panel-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .panel p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-owner {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .badge-team {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: #67e8f9;
+    }
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .device-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px dashed rgba(34, 211, 238, 0.45);
+      text-align: center;
+    }
+    .device-code {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+      margin: 6px 0 10px;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kv-row span:first-child { color: var(--muted); }
+    .kv-val { color: var(--text); font-weight: 600; word-break: break-all; }
+    .kv-val-ok { color: #6ee7b7; }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .status-err { color: #fda4af; }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0 42px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat-k {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .stat-v {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Section */
+    section.sec {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-head {
+      margin-bottom: 22px;
+    }
+    .sec-head h2 {
+      margin: 6px 0 6px;
+      font-size: clamp(22px, 3vw, 30px);
+      letter-spacing: -0.02em;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 640px;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tier.featured {
+      border-color: rgba(34, 211, 238, 0.52);
+      background: linear-gradient(180deg, rgba(16, 33, 54, 0.9), rgba(14, 21, 37, 0.96));
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tier-name {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .tier-price {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .tier-price small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .tier-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #6ee7b7;
+    }
+    .tier ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .tier li::before {
+      content: "✓ ";
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding-top: 26px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 14px; }
+      .nav-hide-sm { display: none; }
+      .dl-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .device-code { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/vi/kilop/">
+        <span class="brand-mark">K8</span>
+        <span>KiLop OS <span style="color:var(--muted);font-weight:500;">by 8 Sync Dev</span></span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-hide-sm" href="#downloads" data-i18n="navDownloads">Tải xuống</a>
+        <a class="nav-hide-sm" href="#github-admin" data-i18n="navAdmin">Admin GitHub</a>
+        <a class="nav-hide-sm" href="#pricing" data-i18n="navPricing">Bảng giá</a>
+        <div class="lang-pill" aria-label="Language">
+          <a href="/vi/kilop/" id="lang-vi" class="active">VI</a>
+          <a href="/en/kilop/" id="lang-en">EN</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="downloads">
+      <div>
+        <div class="pill-row">
+          <span class="pill"><span class="pill-dot"></span><span id="release-pill">KiLop v2.3.3 · Live Mirror</span></span>
+          <span class="pill pill-orange" data-i18n="pillZeroAuth">Tải trực tiếp · Không cần đăng nhập</span>
+        </div>
+
+        <h1 data-i18n-html="heroTitle">Hệ điều hành AI Agent <span class="accent">chạy thật trên máy bạn</span></h1>
+        <p class="lead" data-i18n="heroLead">
+          Điều phối đa CLI (OMP, AGY, Codex, Claude), phòng họp bot song song, Workflow Studio và xác thực bản quyền Ed25519 offline. Cài trong 10 giây trên Windows &amp; Linux.
+        </p>
+
+        <div class="dl-grid">
+          <a id="dl-win" class="btn btn-primary" href="https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/windows">
+            <span>
+              <strong data-i18n="btnWin">Tải cho Windows x64</strong>
+              <span class="btn-sub" id="dl-win-meta">8sync-v2.3.3 · .exe · 7.4 MB</span>
+            </span>
+          </a>
+          <a id="dl-linux" class="btn btn-secondary" href="https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/linux">
+            <span>
+              <strong data-i18n="btnLinux">Tải cho Linux x64</strong>
+              <span class="btn-sub" id="dl-linux-meta">8sync-v2.3.3 · musl · 8.6 MB</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="asset-links">
+          <a id="dl-hqui" href="https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/hq-ui">HQ UI Bundle (.tar.gz)</a>
+          <a id="dl-preview-win" href="https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/windows-preview">Web Preview (Win)</a>
+          <a href="https://github.com/8-Sync-Dev/kilop-releases/releases/latest" target="_blank" rel="noreferrer">GitHub Releases Mirror ↗</a>
+        </div>
+
+        <div class="cmd-stack">
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <span>Windows PowerShell (1-line)</span>
+              <button class="copy-btn" data-copy="irm https://get.8syncdev.com/install.ps1 | iex">Copy</button>
+            </div>
+            <code class="cmd-code">irm https://get.8syncdev.com/install.ps1 | iex</code>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <span>Linux / WSL (1-line)</span>
+              <button class="copy-btn" data-copy="curl -fsSL https://get.8syncdev.com/install | sh">Copy</button>
+            </div>
+            <code class="cmd-code">curl -fsSL https://get.8syncdev.com/install | sh</code>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <span data-i18n="cmdGithubHead">Admin / Chủ repo GitHub — Kích hoạt full quyền trên CLI</span>
+              <button class="copy-btn" data-copy="8sync hq license github">Copy</button>
+            </div>
+            <code class="cmd-code">8sync hq license github</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- GitHub Admin / Owner SSO Card -->
+      <aside class="panel" id="github-admin">
+        <div class="panel-kicker" data-i18n="adminKicker">GITHUB SSO · AUTO OWNER ENTITLEMENT</div>
+        <h2 data-i18n="adminTitle">Đăng nhập GitHub → Auto Full Quyền Admin</h2>
+        <p data-i18n="adminDesc">
+          Chủ repo (<code>8syncdev</code>) khi đăng nhập GitHub sẽ tự động nhận vai trò <strong>OWNER</strong> toàn hệ thống và license <strong>KiLop Team không giới hạn (999 máy · Ed25519)</strong>.
+        </p>
+
+        <!-- Signed-out state -->
+        <div id="auth-signed-out">
+          <button id="btn-gh-login" class="btn btn-github" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.15-.02-2.09-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span data-i18n="btnGhLogin">Đăng nhập bằng GitHub (Device Flow)</span>
+          </button>
+
+          <div id="device-box" class="device-box hidden">
+            <div style="font-size:12px;color:var(--muted);" data-i18n="deviceStep">Nhập mã này tại GitHub để xác nhận:</div>
+            <div id="device-code" class="device-code">----</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button id="btn-copy-code" type="button" class="copy-btn">Copy mã</button>
+              <a id="device-link" href="https://github.com/login/device" target="_blank" rel="noreferrer" class="copy-btn" style="background:rgba(34,211,238,0.16);">Mở github.com/login/device ↗</a>
+            </div>
+            <div id="device-poll-status" class="status-msg">Đang chờ xác nhận từ GitHub...</div>
+          </div>
+
+          <div class="kv-list" style="margin-top:14px;">
+            <div class="kv-row"><span>Gate API</span><span class="kv-val kv-val-ok">staging-8syncdev-gate-e852 · 200 OK</span></div>
+            <div class="kv-row"><span>Auto-Owner</span><span class="kv-val">GitHub ID #115167404 (8syncdev)</span></div>
+            <div class="kv-row"><span>CLI 1-click</span><span class="kv-val">8sync hq license github</span></div>
+          </div>
+          <div id="auth-error" class="status-msg status-err hidden"></div>
+        </div>
+
+        <!-- Signed-in Owner/Admin state -->
+        <div id="auth-signed-in" class="hidden">
+          <div class="badge-row">
+            <span class="badge badge-owner" id="u-role-badge">● OWNER · FULL ADMIN</span>
+            <span class="badge badge-team" id="u-tier-badge">KILOP TEAM · ED25519</span>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv-row"><span>Tài khoản</span><span class="kv-val" id="u-name">8syncdev</span></div>
+            <div class="kv-row"><span>Quyền hạn</span><span class="kv-val kv-val-ok" id="u-perms">Toàn quyền Admin · Quản trị Gói &amp; License</span></div>
+            <div class="kv-row"><span>Gói kích hoạt</span><span class="kv-val" id="u-plan">kilop_team_yearly (Trọn đời · 0đ)</span></div>
+            <div class="kv-row"><span>Giới hạn máy</span><span class="kv-val kv-val-ok" id="u-machines">999 máy</span></div>
+            <div class="kv-row">
+              <span>License Key</span>
+              <span style="display:flex;align-items:center;gap:6px;">
+                <span class="kv-val" id="u-key">KLOP-****-****</span>
+                <button id="btn-toggle-key" type="button" class="copy-btn">Hiện</button>
+                <button id="btn-copy-key" type="button" class="copy-btn">Copy</button>
+              </span>
+            </div>
+          </div>
+
+          <div class="cmd-card" style="margin-bottom:12px;">
+            <div class="cmd-head">
+              <span>Kích hoạt ngay trên máy mới</span>
+              <button class="copy-btn" data-copy="8sync hq license github">Copy</button>
+            </div>
+            <code class="cmd-code">8sync hq license github</code>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+            <a class="btn btn-secondary" style="padding:9px 13px;font-size:12.5px;" href="http://127.0.0.1:8740" target="_blank" rel="noreferrer">Mở KiLop HQ Local ↗</a>
+            <button id="btn-gh-logout" type="button" class="btn btn-ghost">Đăng xuất</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-k">Phiên bản mới nhất</div><div class="stat-v" id="stat-ver">v2.3.3</div></div>
+      <div class="stat"><div class="stat-k">Đa CLI đồng bộ</div><div class="stat-v">4 Engines</div></div>
+      <div class="stat"><div class="stat-k">Chữ ký bản quyền</div><div class="stat-v">Ed25519</div></div>
+      <div class="stat"><div class="stat-k">Cài đặt 1 lệnh</div><div class="stat-v">&lt; 10 giây</div></div>
+    </div>
+
+    <section class="sec" id="pricing">
+      <div class="sec-head">
+        <div class="panel-kicker">EARLY-BIRD PRICING · LIVE FROM ENCORE GATE</div>
+        <h2 data-i18n="pricingTitle">Bảng giá KiLop OS (Miễn phí cho Community · 0đ cho Admin GitHub)</h2>
+        <p data-i18n="pricingSub">Dữ liệu giá đồng bộ trực tiếp từ hệ thống billing 8 Sync Dev. Xác thực offline bằng Ed25519 trên binary Rust.</p>
+      </div>
+      <div class="pricing-grid" id="pricing-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div><strong>8 Sync Dev</strong> · KiLop OS (<a href="https://github.com/8-Sync-Dev/kilop-releases" target="_blank" rel="noreferrer" style="text-decoration:underline;">kilop-releases</a>) · Official Portal <code>get.8syncdev.com</code></div>
+      <div>Hỗ trợ nhanh: <a href="https://zalo.me/0768691901" target="_blank" rel="noreferrer" style="color:var(--cyan);font-family:var(--mono);">Zalo 0768 691 901 ↗</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const GATE_BASE = "https://staging-8syncdev-gate-e852.encr.app";
+    const STORAGE_KEY = "kilop_portal_session_v1";
+    const IS_EN = location.pathname.startsWith("/en/");
+
+    const I18N_EN = {
+      navDownloads: "Downloads",
+      navAdmin: "GitHub Admin",
+      navPricing: "Pricing",
+      pillZeroAuth: "Direct Download · No Login Required",
+      heroTitle: 'The AI Agent OS <span class="accent">built to ship locally</span>',
+      heroLead: "Orchestrate OMP, AGY, Codex & Claude in parallel, run visual Workflows, and verify Ed25519 licenses offline. Install in 10 seconds on Windows & Linux.",
+      btnWin: "Download for Windows x64",
+      btnLinux: "Download for Linux x64",
+      cmdGithubHead: "Repo Admin / Owner — 1-click CLI activation",
+      adminKicker: "GITHUB SSO · AUTO OWNER ENTITLEMENT",
+      adminTitle: "Sign in with GitHub → Auto Full Admin",
+      adminDesc: "Repository owner (<code>8syncdev</code>) automatically receives full <strong>OWNER</strong> role and an unlimited <strong>KiLop Team (999 machines · Ed25519)</strong> license.",
+      btnGhLogin: "Sign in with GitHub (Device Flow)",
+      deviceStep: "Enter this code on GitHub to authorize:",
+      pricingTitle: "KiLop OS Pricing (Free Community · 0 VND for GitHub Owner)",
+      pricingSub: "Live pricing synced directly from 8 Sync Dev billing. Verified offline via Ed25519 inside the Rust binary."
+    };
+
+    if (IS_EN) {
+      document.documentElement.lang = "en";
+      document.getElementById("lang-vi").classList.remove("active");
+      document.getElementById("lang-en").classList.add("active");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N_EN[k]) el.textContent = I18N_EN[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.getAttribute("data-i18n-html");
+        if (I18N_EN[k]) el.innerHTML = I18N_EN[k];
+      });
+    }
+
+    const FALLBACK_PLANS = [
+      {
+        code: "kilop_free",
+        name: "KiLop OS Community",
+        priceVnd: 0,
+        interval: "lifetime",
+        features: [
+          "1–2 phòng bot chạy cục bộ (OMP, AGY, Codex, Claude).",
+          "Lệnh / cơ bản và Code Map cục bộ cho 1 máy cá nhân.",
+          "Hiển thị thẻ giới thiệu hệ sinh thái 8 Sync nhẹ nhàng."
+        ]
+      },
+      {
+        code: "kilop_pro_monthly",
+        name: "KiLop OS Pro Early-Bird",
+        priceVnd: 99000,
+        yearlyVnd: 890000,
+        interval: "month",
+        featured: true,
+        features: [
+          "Tự hành lặp 24/7: /goal, /solo & tự đánh thức todo mở.",
+          "Đa profile CLI chính hãng tránh chạm hạn mức & đổi CLI 1 bấm.",
+          "Workflow Studio đa bot kéo-thả & /teamwork dùng lại nhiều dự án.",
+          "Tắt hoàn toàn quảng cáo, điều khiển từ xa Tailscale (3 máy)."
+        ]
+      },
+      {
+        code: "kilop_team_monthly",
+        name: "KiLop OS Team Early-Bird",
+        priceVnd: 299000,
+        yearlyVnd: 2690000,
+        interval: "month",
+        features: [
+          "Toàn bộ tính năng Pro + quản trị tập trung tối đa 10 máy.",
+          "Chia sẻ kilop/workflows/ chuẩn giữa nhiều dự án và cả đội.",
+          "Phòng họp bot song song N-N, audit log & hỗ trợ ưu tiên.",
+          "Chủ repo GitHub (8syncdev) nhận 0đ auto-entitlement trọn đời."
+        ]
+      }
+    ];
+
+    function fmtMb(bytes) {
+      return bytes ? (bytes / (1024 * 1024)).toFixed(1) + " MB" : "";
+    }
+    function fmtVnd(n) {
+      if (!n) return IS_EN ? "0 VND" : "0đ";
+      return new Intl.NumberFormat("vi-VN").format(n) + "đ";
+    }
+    function maskKey(k) {
+      if (!k) return "KLOP-****-****";
+      const parts = k.split("-");
+      if (parts.length >= 2) return parts[0] + "-****-****-" + parts[parts.length - 1];
+      return k.slice(0, 5) + "****" + k.slice(-4);
+    }
+
+    // Copy buttons
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(btn.getAttribute("data-copy"));
+          const old = btn.textContent;
+          btn.textContent = "Copied ✓";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        } catch {}
+      });
+    });
+
+    // Load live release metadata
+    async function loadRelease() {
+      try {
+        const res = await fetch(GATE_BASE + "/billing/kilop/releases/latest");
+        if (!res.ok) return;
+        const rel = await res.json();
+        const ver = rel.version || "2.3.3";
+        document.getElementById("release-pill").textContent = "KiLop v" + ver + " · Live Mirror";
+        document.getElementById("stat-ver").textContent = "v" + ver;
+        if (rel.assets?.windows) {
+          document.getElementById("dl-win").href = rel.assets.windows.proxyUrl || (GATE_BASE + "/billing/kilop/download/windows");
+          document.getElementById("dl-win-meta").textContent = "v" + ver + " · .exe · " + fmtMb(rel.assets.windows.size);
+        }
+        if (rel.assets?.linux) {
+          document.getElementById("dl-linux").href = rel.assets.linux.proxyUrl || (GATE_BASE + "/billing/kilop/download/linux");
+          document.getElementById("dl-linux-meta").textContent = "v" + ver + " · musl · " + fmtMb(rel.assets.linux.size);
+        }
+      } catch {}
+    }
+
+    // Load live Early-Bird pricing
+    function renderPlans(rawPlans) {
+      const byCode = Object.fromEntries((rawPlans || []).map(p => [p.code, p]));
+      const cards = [
+        {
+          ...(byCode.kilop_free || FALLBACK_PLANS[0]),
+          title: "Community",
+          badge: IS_EN ? "FREE" : "MIỄN PHÍ",
+          yearlyVnd: null,
+          featured: false
+        },
+        {
+          ...(byCode.kilop_pro_monthly || FALLBACK_PLANS[1]),
+          title: "Pro Early-Bird",
+          badge: "POPULAR",
+          yearlyVnd: byCode.kilop_pro_yearly?.priceVnd ?? 890000,
+          featured: true
+        },
+        {
+          ...(byCode.kilop_team_monthly || FALLBACK_PLANS[2]),
+          title: "Team Early-Bird",
+          badge: "STUDIO · 10 MÁY",
+          yearlyVnd: byCode.kilop_team_yearly?.priceVnd ?? 2690000,
+          featured: false
+        }
+      ];
+
+      const grid = document.getElementById("pricing-grid");
+      grid.innerHTML = cards.map(c => `
+        <article class="tier ${c.featured ? "featured" : ""}">
+          <div class="tier-head">
+            <div class="tier-name">${c.title}</div>
+            <span class="badge ${c.featured ? "badge-team" : "badge-amber"}">${c.badge}</span>
+          </div>
+          <div class="tier-price">${fmtVnd(c.priceVnd)} <small>${c.priceVnd ? (IS_EN ? "/ month" : "/ tháng") : (IS_EN ? "forever" : "mãi mãi")}</small></div>
+          ${c.yearlyVnd ? `<div class="tier-year">${IS_EN ? "Yearly:" : "Gói năm:"} ${fmtVnd(c.yearlyVnd)} (${IS_EN ? "save 25%" : "tiết kiệm 25%"})</div>` : `<div class="tier-year">${IS_EN ? "Install immediately with 1 click" : "Tải & dùng ngay không cần thẻ"}</div>`}
+          <ul>${(c.features || []).map(f => `<li>${f}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+    }
+
+    async function loadPlans() {
+      renderPlans(FALLBACK_PLANS);
+      try {
+        const res = await fetch(GATE_BASE + "/billing/plans");
+        if (!res.ok) return;
+        const data = await res.json();
+        const kilopPlans = (data.plans || []).filter(p => p.code && p.code.startsWith("kilop_"));
+        if (kilopPlans.length) renderPlans(kilopPlans);
+      } catch {}
+    }
+
+    // GitHub Admin Device Flow & Session State
+    let currentSession = null;
+    let showRawKey = false;
+    let pollTimer = null;
+
+    function renderSession(sess) {
+      currentSession = sess;
+      const panel = document.getElementById("github-admin");
+      const outEl = document.getElementById("auth-signed-out");
+      const inEl = document.getElementById("auth-signed-in");
+
+      if (!sess || !sess.user) {
+        panel.classList.remove("panel-owner");
+        outEl.classList.remove("hidden");
+        inEl.classList.add("hidden");
+        return;
+      }
+
+      const role = (sess.user.role || "user").toLowerCase();
+      const isAdmin = role === "owner" || role === "admin";
+      panel.classList.toggle("panel-owner", isAdmin);
+      outEl.classList.add("hidden");
+      inEl.classList.remove("hidden");
+
+      document.getElementById("u-role-badge").textContent = isAdmin
+        ? `● ${role.toUpperCase()} · FULL ADMIN`
+        : `● ${role.toUpperCase()}`;
+      document.getElementById("u-tier-badge").textContent = (sess.claim?.tier || (isAdmin ? "team" : "free")).toUpperCase() + " · ED25519";
+      document.getElementById("u-name").textContent = `${sess.user.username}${sess.user.displayName ? " (" + sess.user.displayName + ")" : ""}`;
+      document.getElementById("u-perms").textContent = isAdmin
+        ? (IS_EN ? "Full Owner/Admin · Plans & License Control" : "Toàn quyền Admin · Quản trị Gói & License")
+        : (IS_EN ? "Standard User" : "Tài khoản thành viên");
+      document.getElementById("u-plan").textContent = sess.claim?.planCode
+        ? `${sess.claim.planCode} (${sess.claim.expiresAt ? sess.claim.expiresAt : "Trọn đời · 0đ"})`
+        : (isAdmin ? "kilop_team_yearly (Auto Owner)" : "kilop_free");
+      document.getElementById("u-machines").textContent = sess.claim
+        ? `${sess.claim.usedMachines ?? 1} / ${sess.claim.maxMachines ?? 999} máy`
+        : "—";
+
+      const keyEl = document.getElementById("u-key");
+      const rawKey = sess.claim?.licenseKey || "";
+      keyEl.textContent = showRawKey ? (rawKey || "—") : maskKey(rawKey);
+      document.getElementById("btn-toggle-key").textContent = showRawKey ? "Ẩn" : "Hiện";
+    }
+
+    async function claimAdminLicenseIfEligible(token, user) {
+      const role = (user?.role || "").toLowerCase();
+      if (role !== "owner" && role !== "admin") return null;
+      const res = await fetch(GATE_BASE + "/billing/kilop/admin-claim", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify({
+          machineFp: "portal-web-" + (user.id || "owner"),
+          machineLabel: "get.8syncdev.com Portal",
+          osArch: "web-browser",
+          appVersion: "2.3.3"
+        })
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    }
+
+    document.getElementById("btn-toggle-key").addEventListener("click", () => {
+      showRawKey = !showRawKey;
+      renderSession(currentSession);
+    });
+    document.getElementById("btn-copy-key").addEventListener("click", async () => {
+      const raw = currentSession?.claim?.licenseKey;
+      if (!raw) return;
+      try {
+        await navigator.clipboard.writeText(raw);
+        const btn = document.getElementById("btn-copy-key");
+        btn.textContent = "Copied ✓";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+      } catch {}
+    });
+    document.getElementById("btn-gh-logout").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      showRawKey = false;
+      renderSession(null);
+    });
+
+    document.getElementById("btn-gh-login").addEventListener("click", async () => {
+      const errEl = document.getElementById("auth-error");
+      errEl.classList.add("hidden");
+      if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+
+      try {
+        const res = await fetch(GATE_BASE + "/auth/github/device/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: "{}"
+        });
+        const data = await res.json();
+        if (!res.ok || !data.deviceCode) throw new Error(data.message || "Device flow start failed");
+
+        document.getElementById("device-code").textContent = data.userCode;
+        document.getElementById("device-link").href = data.verificationUri || "https://github.com/login/device";
+        document.getElementById("device-box").classList.remove("hidden");
+        document.getElementById("btn-copy-code").onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(data.userCode);
+            document.getElementById("btn-copy-code").textContent = "Đã copy ✓";
+            setTimeout(() => { document.getElementById("btn-copy-code").textContent = "Copy mã"; }, 1500);
+          } catch {}
+        };
+
+        let intervalMs = Math.max(5, data.interval || 5) * 1000;
+        const poll = async () => {
+          try {
+            const pr = await fetch(GATE_BASE + "/auth/github/device/poll", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ deviceCode: data.deviceCode })
+            });
+            const pd = await pr.json();
+            if (pd.state === "pending") {
+              pollTimer = setTimeout(poll, intervalMs);
+              return;
+            }
+            if (pd.state === "slow_down") {
+              intervalMs += 5000;
+              pollTimer = setTimeout(poll, intervalMs);
+              return;
+            }
+            if (pd.state === "ok" && pd.token && pd.user) {
+              document.getElementById("device-poll-status").textContent = "Đã xác thực GitHub · Đang cấp quyền Admin & License...";
+              const claim = await claimAdminLicenseIfEligible(pd.token, pd.user);
+              const sess = { user: pd.user, token: pd.token, claim };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(sess));
+              document.getElementById("device-box").classList.add("hidden");
+              renderSession(sess);
+              return;
+            }
+            throw new Error(pd.error || pd.message || "Phiên GitHub hết hạn hoặc bị từ chối.");
+          } catch (e) {
+            errEl.textContent = e.message || String(e);
+            errEl.classList.remove("hidden");
+          }
+        };
+        pollTimer = setTimeout(poll, intervalMs);
+      } catch (e) {
+        errEl.textContent = e.message || String(e);
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    // Restore session on load
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && saved.user) renderSession(saved);
+    } catch {}
+
+    loadRelease();
+    loadPlans();
+  </script>
+</body>
+</html>
