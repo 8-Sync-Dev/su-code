@@ -1,63 +1,33 @@
-﻿<#
-.SYNOPSIS
-  KiLop OS (8sync) standalone installer for Windows x86_64 (PowerShell).
+# Installs or updates kilop (the 8sync command) for the current Windows user:
+#   irm https://8syncdev.com/kilop/install.ps1 | iex
+& {
+  $ErrorActionPreference = "Stop"
+  $dir = Join-Path $env:LOCALAPPDATA "Programs\8sync"
+  $exe = Join-Path $dir "8sync.exe"
+  $new = Join-Path $dir "8sync.tmp.exe"
+  $old = Join-Path $dir "8sync.old-$([DateTime]::Now.Ticks).exe"
+  $url = "https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/windows"
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
-.DESCRIPTION
-  Downloads the official prebuilt 8sync.exe binary via 8 Sync Dev's public
-  release mirror (no GitHub login or Rust toolchain required), adds it to your
-  user PATH, and verifies the installation.
+  Write-Host "Downloading kilop (8sync) for Windows x86_64..."
+  try {
+    Invoke-WebRequest -Uri $url -OutFile $new -UseBasicParsing
+    & $new --version
+    if ($LASTEXITCODE -ne 0) { throw "The downloaded file does not run." }
+    # Windows cannot overwrite a running program but can rename it, so the old one steps aside first.
+    if (Test-Path $exe) { Move-Item -Force $exe $old }
+    try { Move-Item $new $exe } catch { if (Test-Path $old) { Move-Item $old $exe }; throw }
+  } catch {
+    Remove-Item -Force $new -ErrorAction SilentlyContinue
+    throw "kilop was not installed; any earlier version is unchanged. $_"
+  }
+  # A copy still in use cannot be deleted; the next install removes it.
+  Remove-Item -Force (Join-Path $dir "8sync.old-*.exe") -ErrorAction SilentlyContinue
 
-  One-liner:
-    irm https://get.8syncdev.com/install.ps1 | iex
-#>
-$ErrorActionPreference = "Stop"
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-
-$Dir = Join-Path $env:LOCALAPPDATA "Programs\8sync"
-New-Item -ItemType Directory -Force -Path $Dir | Out-Null
-
-$Exe = Join-Path $Dir "8sync.exe"
-$Tmp = "$Exe.tmp"
-$Url = "https://staging-8syncdev-gate-e852.encr.app/billing/kilop/download/windows"
-
-Write-Host ""
-Write-Host "  KiLop OS (8sync) — Windows x86_64 Installer" -ForegroundColor Cyan
-Write-Host "  Portal: https://get.8syncdev.com/vi/kilop" -ForegroundColor DarkGray
-Write-Host ""
-Write-Host "[1/3] Downloading latest 8sync.exe..." -ForegroundColor Yellow
-
-try {
-    Invoke-WebRequest -Uri $Url -OutFile $Tmp -UseBasicParsing
-} catch {
-    Write-Host "Primary redirector failed, trying GitHub Releases mirror..." -ForegroundColor DarkYellow
-    $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/8-Sync-Dev/kilop-releases/releases/latest" -UseBasicParsing
-    $asset = $rel.assets | Where-Object { $_.name -eq "8sync-x86_64-pc-windows-msvc.exe" -or ($_.name -like "8sync-v*-windows-x86_64.exe") } | Select-Object -First 1
-    if (-not $asset) { throw "Could not locate Windows binary in 8-Sync-Dev/kilop-releases." }
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $Tmp -UseBasicParsing
+  $paths = @("$([Environment]::GetEnvironmentVariable("Path", "User"))" -split ";" | Where-Object { $_ })
+  if ($paths -notcontains $dir) {
+    [Environment]::SetEnvironmentVariable("Path", (($paths + $dir) -join ";"), "User")
+  }
+  if (($env:Path -split ";") -notcontains $dir) { $env:Path = "$dir;$env:Path" }
+  Write-Host "Installed kilop (8sync) to $exe. Run: 8sync hq ui"
 }
-
-Move-Item -Force $Tmp $Exe
-
-Write-Host "[2/3] Ensuring $Dir is in user PATH..." -ForegroundColor Yellow
-$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-if (-not $userPath) { $userPath = "" }
-$entries = $userPath -split ";" | Where-Object { $_ -and $_.Trim() -ne "" }
-if (-not ($entries -contains $Dir)) {
-    $newPath = (($entries + $Dir) -join ";")
-    [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
-}
-if (-not (($env:Path -split ";") -contains $Dir)) {
-    $env:Path = "$Dir;$env:Path"
-}
-
-Write-Host "[3/3] Verifying installed binary..." -ForegroundColor Yellow
-$ver = & $Exe --version
-Write-Host ""
-Write-Host "  Installed: $ver" -ForegroundColor Green
-Write-Host "  Location : $Exe" -ForegroundColor Gray
-Write-Host ""
-Write-Host "  Next steps:" -ForegroundColor White
-Write-Host "    1. Start KiLop HQ UI     : 8sync hq ui" -ForegroundColor Cyan
-Write-Host "    2. GitHub Admin / Team   : 8sync hq license github" -ForegroundColor Cyan
-Write-Host "    3. Activate License Key  : 8sync hq license activate KLOP-XXXX-XXXX-XXXX-XXXX" -ForegroundColor Cyan
-Write-Host ""
